@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://cgtklniqkvtgv"]
+
+[ext_resource type="Shader" uid="uid://j67qk6ryi6gj" path="res://mask-effects/post_processor.gdshader" id="1_0t28o"]
+[ext_resource type="Script" uid="uid://vp51cbgcb7v2" path="res://mask-effects/postprocessor.gd" id="1_a202f"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_0t28o"]
+viewport_path = NodePath("MaskViewport")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_obgxc"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("1_0t28o")
+shader_parameter/debug_view = false
+shader_parameter/mask_texture = SubResource("ViewportTexture_0t28o")
+shader_parameter/downscale = 100000.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_d1xj5"]
+resource_local_to_scene = true
+material = SubResource("ShaderMaterial_obgxc")
+flip_faces = true
+size = Vector2(2, 2)
+
+[sub_resource type="Environment" id="Environment_a0tk4"]
+background_mode = 1
+
+[node name="Postprocessor" type="MeshInstance3D" unique_id=1590965888]
+process_priority = 1
+extra_cull_margin = 16384.0
+mesh = SubResource("QuadMesh_d1xj5")
+script = ExtResource("1_a202f")
+
+[node name="MaskViewport" type="SubViewport" parent="." unique_id=1091466403]
+handle_input_locally = false
+size = Vector2i(1262, 349)
+
+[node name="MaskCamera" type="Camera3D" parent="MaskViewport" unique_id=1326169121]
+transform = Transform3D(0.049757745, -0.49783683, 0.8658422, 0, 0.86691606, 0.49845424, -0.9987613, -0.02480196, 0.04313579, 6.4104557, 3.6904173, 0.3193654)
+cull_mask = 1047554
+environment = SubResource("Environment_a0tk4")
+fov = 70.01

@@ -1,0 +1,8 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://c3dh6goqwwgil"]
+
+[ext_resource type="Shader" uid="uid://j67qk6ryi6gj" path="res://mask-effects/post_processor.gdshader" id="1_b42ce"]
+
+[resource]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("1_b42ce")

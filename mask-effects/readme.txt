@@ -1,0 +1,2 @@
+Modified from Selective post-processing via material ID masking on a second visibility layer by dzyzor
+https://godotshaders.com/shader/selective-post-processing-via-material-id-masking-on-a-second-visibility-layer/
